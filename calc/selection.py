@@ -14,8 +14,15 @@ def partition(ar,lt,rt,rng):
     return i
 
 def statistic(ar,k,seed = False): #по человеческому индексу к ищет значения в массиве ар без сортировки
-    #try: k
-    #except: ValueError
+ 
+    if len(ar) == 0:
+        raise ValueError("в списке нет значений")
+    if not isinstance(k, int) or isinstance(k, bool):
+        raise ValueError("k должно быть целым числом, а не bool или float")
+    if not 1 <= k <= len(ar):
+        raise ValueError(f"k должно быть от 1 до {len(ar)}, k= {k}")
+
+
     rng = random.Random(seed)
     aim = k - 1
     lt = 0; rt = len(ar) - 1

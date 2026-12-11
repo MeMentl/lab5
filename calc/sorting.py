@@ -17,7 +17,6 @@ def b4(a,b,descending):
 
 def quick(ar,descending = 0):
     arrange(ar,0,len(ar)-1,descending)
-    return ar
 
 def arrange(ar,lt,rt,descending):
     if lt >= rt:
@@ -94,12 +93,9 @@ def bubble(a, descending=0): #des 0 - по возрастанию
         if swapped == 0:
             break
             
-    return a
-
-
 ##print(a)
-##ar = bubble(a, descending=1)
-##print(ar)
+##bubble(a, descending=1)
+##print(a)
 
 
 def selection(ar,descending=0):
@@ -110,9 +106,7 @@ def selection(ar,descending=0):
             if isNotSorted( ar[best],ar[j],descending): #выплюнула 1 - меняем
                 best = j
         ar[i], ar[best] = ar[best],ar[i]
-    return ar
-##print(len(a))
-##print(len(selection(a,1)))
+
 
 def insertion(ar,descending = 0):
     n = len(ar)
@@ -123,25 +117,41 @@ def insertion(ar,descending = 0):
             ar[j] = ar[j-1]
             j = j-1
         ar[j] = cur
-    return ar
+
 '''print(insertion(a,0))'''
 
-def counting(ar,descending = 0):
-    min_value = min(ar)
-    max_value = max(ar)
-    counters = [0] * (max_value - min_value + 1)
-    for n in ar:
-        counters[n - min_value] += 1
+from .arrays import MIN_VALUE, MAX_VALUE
+def counting(array, descending=False):
+    counts = [0] * (MAX_VALUE - MIN_VALUE + 1)
+    for value in array:
+        counts[value - MIN_VALUE] += 1
+
     k = 0
-    for i in range(len(counters)):
-        while counters[i] > 0:
-            ar[k] = i + min_value
+    indices = range(len(counts))
+    if descending:
+        indices = reversed(indices)
+    for index in indices:
+        for _ in range(counts[index]):
+            array[k] = index + MIN_VALUE
             k += 1
-            counters[i] -= 1
-    return ar
- 
-#ar = counting(a)
-#print(ar)
+
+##def counting(ar,descending = False):
+##    min_value = min(ar)
+##    max_value = max(ar)
+##    #counters = [0] * (max_value - min_value + 1)
+##    counts = [0] * (MAX_VALUE - MIN_VALUE + 1)
+##    for n in ar:
+##        counts[n - MIN_VALUE] += 1
+##    k = 0
+##    for i in range(len(counts)):
+##        while counts[i] > 0:
+##            ar[k] = i + MIN_VALUE#min_value
+##            k += 1
+##            counts[i] -= 1
+
+##a= [1,5,3,2,8,3,5,2,1] 
+##counting(a,True)
+##print(a)
  
 def search(ar,n):
     lt = 0

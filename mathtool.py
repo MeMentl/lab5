@@ -187,14 +187,15 @@ def hand_sort(args):
         if args.order == 'desc':
             descending = 1 # по убыванию
     
-    ar = sorting.read_arr(None,"small.txt")
+    ar = sorting.read_arr(None,filenamei)
     oper = sorting.METHODS[sortname] 
-    ar = oper(ar,descending)
-    arrays.writeFile(filenameo,ar)
+    timer(sortname,oper,[ar,descending])
+    if filenameo is not None: #если присутствует
+        arrays.writeFile(filenameo,ar)
+    print(ar[:10])
     #a= timer(sortName,oper,[ar,descending])
     #print(f"Отсортированный массив: {sar}")
     print("Сортировка успешно завершена!")
-    timer(sortname,oper,[ar,descending])
     return 0
 
 #>search -v --value -i --input

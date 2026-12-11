@@ -73,7 +73,7 @@ def shuffle(ar,seed = False):
     for i in range(len(ar)-1,0,-1):
         j = rng.randint(0,i)
         ar[i],ar[j] = ar[j],ar[i]
-    return ar
+
 #ar = [1,2,2,5,6,17,21]
-#a = shuffle(ar,2)
-#print(a)
+#shuffle(ar,2)
+#print(ar)
